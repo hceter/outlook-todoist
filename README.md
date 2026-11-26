@@ -12,7 +12,9 @@ selected email. You can set:
 
 - task title and description, pre-filled from a format (`%author%`, `%subject%`, `%msgurl%`, ...)
 - due date, project and assignee (assignee shows only for shared projects)
-- whether to add the mail content to the description
+- whether to add the mail content to the description, laid out like the email: paragraphs,
+  headings, bold and italics, lists, links and quotes (Todoist has no tables, so a small table
+  becomes `a | b` rows)
 - whether to add attachments, each uploaded as a comment on the task. Inline images such as
   signature logos are skipped, and OneDrive/SharePoint links are added as link comments.
 
@@ -56,6 +58,7 @@ moves folder, so add the task before filing the email.
 | `scripts/secret.js` | Encrypted token store (non-extractable AES-GCM key in IndexedDB) |
 | `scripts/todoist.js` | Todoist API v1 calls |
 | `scripts/mail.js` | Reads the email through Office.js |
+| `scripts/markdown.js` | Turns the email's HTML into the Markdown Todoist displays |
 | `scripts/taskpane.js` | Pane controller |
 | `assets/icon-*.png` | Icons (16/32/80 for the ribbon, 64/128 for the add-in list) |
 | `index.html` | A placeholder page at the folder URL (the manifest's support link) |

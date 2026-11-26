@@ -44,6 +44,19 @@ async function getBodyText(item) {
   return tidyText(text || "");
 }
 
+// The body laid out like the email (Markdown, which Todoist displays), for the description.
+// Falls back to plain text if the HTML can't be read or converted.
+async function getBodyMarkdown(item) {
+  try {
+    const html = await asyncCall((cb) => item.body.getAsync(Office.CoercionType.Html, cb));
+    const markdown = htmlToMarkdown(html || "");
+    if (markdown) return markdown;
+  } catch (e) {
+    console.warn("Could not format the email body - using plain text", e);
+  }
+  return getBodyText(item);
+}
+
 // Normalise whitespace: nbsp to space, trim each line, collapse blank runs.
 function tidyText(text) {
   return text
@@ -61,7 +74,8 @@ function twoDigits(n) {
 }
 
 // Same %placeholders% as the Thunderbird add-on, plus %email%. Replaces every occurrence.
-async function formatWithMessage(format, item) {
+// readBody supplies %body%: plain text for a task title, Markdown for a description.
+async function formatWithMessage(format, item, readBody = getBodyText) {
   const m = messageInfo(item);
   const d = m.date;
   const values = {
@@ -88,7 +102,7 @@ async function formatWithMessage(format, item) {
     out = out.split(key).join(String(values[key]));
   });
   if (out.includes("%body%")) {
-    out = out.split("%body%").join(await getBodyText(item));
+    out = out.split("%body%").join(await readBody(item));
   }
   return out;
 }

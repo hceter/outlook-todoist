@@ -153,7 +153,7 @@ async function loadItem() {
   try {
     const [title, description] = await Promise.all([
       formatWithMessage(getSetting("titleformat"), item),
-      formatWithMessage(getSetting("descriptionformat"), item),
+      formatWithMessage(getSetting("descriptionformat"), item, getBodyMarkdown),
     ]);
     if (seq !== loadSeq) return;
     $("task_content").value = title;
@@ -182,7 +182,7 @@ async function onAddTask(event) {
   try {
     let description = $("task_description").value;
     if ($("include_message_body").checked && item) {
-      const body = await getBodyText(item);
+      const body = await getBodyMarkdown(item);
       description = description ? description + "\n\n" + body : body;
     }
     if (description.length > MAX_DESCRIPTION) {

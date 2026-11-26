@@ -1,0 +1,6 @@
+# Local archives - not part of the hosted site
+*.7z
+*.zip
+
+# Local project memory - holds employer/tenant notes, never publish
+CLAUDE.md

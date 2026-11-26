@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Outlook Todoist</title>
+    <link rel="stylesheet" href="taskpane.css" />
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+    <script src="scripts/settings.js"></script>
+    <script src="scripts/secret.js"></script>
+    <script src="scripts/todoist.js"></script>
+    <script src="scripts/mail.js"></script>
+    <script src="scripts/taskpane.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1 id="view-title">Add to Todoist</h1>
+      <button type="button" id="settings-toggle" class="icon-button" title="Settings" aria-label="Settings">&#9881;</button>
+    </header>
+
+    <div id="loading" class="note">Loading&hellip;</div>
+
+    <div id="no-item" class="note" hidden>Open or select an email to add it as a task.</div>
+
+    <form id="task-view" hidden autocomplete="off">
+      <label for="task_content">Task</label>
+      <input type="text" id="task_content" placeholder="New task... (@label adds a label)" />
+
+      <label for="task_description">Description</label>
+      <textarea id="task_description" rows="4" placeholder="Description..."></textarea>
+
+      <label for="task_due">Due</label>
+      <input type="text" id="task_due" placeholder="Today" />
+
+      <label for="task_project">Project</label>
+      <select id="task_project" size="6"></select>
+
+      <div id="assignee_wrapper" hidden>
+        <label for="task_assignee">Assignee</label>
+        <select id="task_assignee"></select>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="include_message_body" />
+        Add mail content to description
+      </label>
+      <label class="check">
+        <input type="checkbox" id="include_attachments" />
+        <span id="attachments_label">Add attachments</span>
+        <span id="attachments_warning" class="attach-warning" hidden>
+          File exceeds:
+          <span id="attachments_tag_free" class="attach-tag tag-free" hidden>Free</span>
+          <span id="attachments_tag_paid" class="attach-tag tag-paid" hidden>Paid</span>
+        </span>
+      </label>
+
+      <button type="submit" id="task_add" class="primary">Add Task</button>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </form>
+
+    <form id="settings-view" hidden autocomplete="off">
+      <label for="apitoken">
+        API token (<a href="https://app.todoist.com/app/settings/integrations/developer" target="_blank" rel="noopener">find it here</a>)
+      </label>
+      <input type="password" id="apitoken" placeholder="API token" />
+      <p class="help" id="token_state"></p>
+      <button type="button" id="load_projects">Load projects</button>
+      <button type="button" id="forget_token">Forget token</button>
+
+      <label for="defaultproject">Default project</label>
+      <select id="defaultproject"></select>
+
+      <label for="defaultdue">Default due date</label>
+      <select id="defaultdue">
+        <option value="Today">Today</option>
+        <option value="Tomorrow">Tomorrow</option>
+        <option value="Next week">Next week</option>
+        <option value="Weekend">Weekend</option>
+        <option value="No date">No date</option>
+      </select>
+
+      <label for="formatpreset">Task format</label>
+      <select id="formatpreset">
+        <option value="default">Default - Mail by sender: subject</option>
+        <option value="maillink">Mail link - title links back to the email</option>
+        <option value="custom">Custom</option>
+      </select>
+
+      <div id="custom_format" class="indented" hidden>
+        <p class="help">
+          Placeholders: %author%, %email%, %subject%, %msgid%, %msgurl%, %body%,
+          %date-YYYY%, %date-MM%, %date-DD%, %date-hh%, %date-mm%, %date-ss%
+          (and the unpadded %date-Y%, %date-M%, %date-D%, %date-h%, %date-m%, %date-s%).
+          %msgurl% opens the email in Outlook on the web.
+        </p>
+        <label for="titleformat">Task title</label>
+        <input type="text" id="titleformat" />
+        <label for="descriptionformat">Task description</label>
+        <textarea id="descriptionformat" rows="3"></textarea>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="includebody" />
+        Add mail content to the description by default
+      </label>
+
+      <button type="submit" id="settings_save" class="primary">Save</button>
+      <div id="settings_status" class="status" role="status" aria-live="polite"></div>
+    </form>
+  </body>
+</html>

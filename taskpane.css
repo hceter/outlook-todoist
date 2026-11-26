@@ -1,0 +1,169 @@
+:root {
+  --bg: #ffffff;
+  --fg: #242424;
+  --muted: #616161;
+  --border: #c7c7c7;
+  --input-bg: #ffffff;
+  --accent: #e44332;
+  --accent-fg: #ffffff;
+  --ok: #107c10;
+  --error: #b00020;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1f1f1f;
+    --fg: #f0f0f0;
+    --muted: #adadad;
+    --border: #525252;
+    --input-bg: #292929;
+    --ok: #6ccb5f;
+    --error: #ff8a80;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 12px 16px 24px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+form label {
+  display: block;
+  margin: 10px 0 4px;
+  font-weight: 600;
+}
+
+form label.check {
+  font-weight: normal;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+input[type="text"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--input-bg);
+  color: var(--fg);
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  margin-top: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--input-bg);
+  color: var(--fg);
+  font: inherit;
+  cursor: pointer;
+}
+
+button.primary {
+  width: 100%;
+  margin-top: 14px;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.icon-button {
+  margin: 0;
+  padding: 2px 8px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.note,
+.help {
+  color: var(--muted);
+}
+
+.help {
+  font-size: 12px;
+  margin: 4px 0;
+}
+
+.indented {
+  margin-left: 12px;
+}
+
+.status {
+  margin-top: 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.status.ok {
+  color: var(--ok);
+}
+
+.status.error {
+  color: var(--error);
+}
+
+.attach-warning {
+  font-size: 0.9em;
+  color: var(--error);
+}
+
+.attach-tag {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 8px;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: #fff;
+}
+
+.tag-free {
+  background: #e67e22;
+}
+
+.tag-paid {
+  background: #c0392b;
+}
+
+[hidden] {
+  display: none !important;
+}
